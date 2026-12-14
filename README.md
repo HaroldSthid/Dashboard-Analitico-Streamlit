@@ -44,7 +44,9 @@ This is a spec-first, code-deferred repo. See `EXERCISE.md` for how its conventi
 ## How to run the agentic extension
 
 1. `pip install -r requirements.txt`.
-2. Pick a backend: either install [Ollama](https://ollama.com/download) and `ollama pull
+2. Pick a backend (only needed for the chat; skip it to explore the dashboard first — the KPIs,
+   filters, table and charts all work without any LLM, and the harness only starts when you send
+   your first chat message): either install [Ollama](https://ollama.com/download) and `ollama pull
    qwen2.5:7b` (free, local), or set `OPENROUTER_API_KEY` and `AGENT_LLM_BACKEND=openrouter`.
 3. `streamlit run agentic-dashboard/app.py`.
 4. `python -m pytest agentic-dashboard/tests/` runs the full test suite (strict TDD throughout).

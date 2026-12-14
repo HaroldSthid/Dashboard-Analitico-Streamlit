@@ -65,7 +65,8 @@ Leelo completo. Acá sí empezás a escribir código: implementá en un archivo 
 `logic_priorizacion.py` las reglas de negocio de este rol — la función que calcula
 `tier_prioridad` (Alto/Medio/Bajo) y `orden_contacto`, exactamente como las describe la
 sección "Owned Inputs/Outputs" del spec. Los umbrales de ejemplo del spec (0.70, etc.) son
-ilustrativos — ajustalos si hace falta para que tengan sentido contra los datos reales de
+ilustrativos — no los busques en `agentic-dashboard/skills.py` ni en `reference-solution/`
+(contienen la solución completa) — ajustalos si hace falta para que tengan sentido contra los datos reales de
 tbl_leads, pero documentá qué umbral final usaste y por qué.
 
 Dos cosas que el spec deja abiertas a propósito, y que tenés que resolver vos con evidencia,
