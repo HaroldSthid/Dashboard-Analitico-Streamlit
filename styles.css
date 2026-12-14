@@ -288,3 +288,17 @@ pre.code-block {
   .step { grid-template-columns: 1fr; }
   .step-number { width: 48px; height: 48px; }
 }
+
+/* Student guide: collapsible hacks */
+details.hack {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 10px;
+}
+details.hack summary { cursor: pointer; font-weight: 600; }
+details.hack[open] summary { margin-bottom: 8px; }
+.glossary { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+.glossary dt { font-weight: 600; }
+.glossary dd { margin: 0; color: var(--muted); }
