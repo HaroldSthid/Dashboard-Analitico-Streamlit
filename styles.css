@@ -302,3 +302,15 @@ details.hack[open] summary { margin-bottom: 8px; }
 .glossary { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
 .glossary dt { font-weight: 600; }
 .glossary dd { margin: 0; color: var(--muted); }
+
+.guide-video { margin: 1.25rem 0 1.75rem; }
+.guide-video video {
+  display: block;
+  width: 100%;
+  max-width: 860px;
+  aspect-ratio: 16 / 9;
+  background: #171717;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.guide-video figcaption { margin-top: .5rem; font-size: .9rem; color: var(--muted); }
