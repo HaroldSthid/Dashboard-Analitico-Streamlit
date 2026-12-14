@@ -16,6 +16,7 @@
     <nav class="nav">
       <a href="#caso">El caso</a>
       <a href="#roles">Los 3 roles</a>
+      <a href="#antes">Antes de empezar</a>
       <a href="#runbook">Cómo correrlo</a>
       <a href="#agentico">Extensión agéntica</a>
       <a href="#proceso">Cómo se construyó</a>
@@ -58,6 +59,14 @@
         momento, la otra sigue un scroll más abajo.
       </p>
       <div class="grid cards">
+        <a class="card full" href="#antes">
+          <span class="eyebrow">Primera vez con esto</span>
+          <h3 style="margin-top: 12px;">Empezá por "Antes de empezar"</h3>
+          <p class="meta">
+            No necesitás saber programar, ni Git, ni instalar nada. En 5 minutos tenés el
+            proyecto abierto y funcionando desde tu navegador.
+          </p>
+        </a>
         <a class="card full" href="#roles">
           <span class="eyebrow">Data Scientist / Analyst</span>
           <h3 style="margin-top: 12px;">Empezá por los 3 roles</h3>
@@ -143,6 +152,106 @@
       </div>
     </section>
 
+    <section id="antes" class="section">
+      <h2 class="section-title">Antes de empezar: tu espacio de trabajo en 5 minutos</h2>
+      <p class="meta">
+        Para trabajar con este proyecto necesitás una copia en funcionamiento. La forma más
+        simple es usar un "computador en la nube" que GitHub te presta gratis: abrís una
+        pestaña del navegador y todo ya está instalado. No tocás tu computador.
+      </p>
+
+      <div class="timeline">
+        <div class="step">
+          <span class="step-number">1</span>
+          <div>
+            <h3>Creá tu cuenta de GitHub (gratis)</h3>
+            <p>Entrá a <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> y seguí los pasos. Si ya tenés cuenta, pasá al paso 2.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-number">2</span>
+          <div>
+            <h3>Abrí el proyecto en la nube</h3>
+            <p>Hacé clic en este botón y después en <strong>Create new codespace</strong>:</p>
+            <p><a class="button primary" href="https://codespaces.new/HaroldSthid/Dashboard-Analitico-Streamlit" target="_blank" rel="noopener">Abrir mi espacio de trabajo ↗</a></p>
+            <p class="meta">Tarda 1 o 2 minutos la primera vez. Vas a ver una pantalla con archivos a la izquierda y un panel negro abajo: ese panel es la <strong>terminal</strong>, donde pegás comandos.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-number">3</span>
+          <div>
+            <h3>Verificá que todo funciona</h3>
+            <p>Pegá esto en la terminal y apretá Enter. Tienen que aparecer varios puntos verdes y al final <code>152 passed</code>:</p>
+            <pre class="code-block">python -m pytest agentic-dashboard/tests/ -q</pre>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-number">4</span>
+          <div>
+            <h3>Abrí el dashboard</h3>
+            <p>Pegá este comando. Cuando aparezca el aviso "Your application is running", hacé clic en <strong>Open in Browser</strong>:</p>
+            <pre class="code-block">streamlit run agentic-dashboard/app.py</pre>
+            <p class="meta">Ya vas a ver los indicadores, filtros, tabla y gráficos. <strong>No necesitás ninguna clave ni IA configurada</strong> para esto: solo el chat las pide.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid cards" style="margin-top: 18px;">
+        <div class="card full soft warn">
+          <h3>Trucos que te ahorran un mal rato</h3>
+          <details class="hack">
+            <summary>No aparece el navegador o dice "puerto no disponible"</summary>
+            <p class="meta">Abrí la pestaña <strong>Puertos</strong> (al lado de "Terminal"), buscá el puerto 8501 y hacé clic en el ícono del globo. También podés frenar con <code>Ctrl + C</code> y volver a pegar el comando.</p>
+          </details>
+          <details class="hack">
+            <summary>Pegar en la terminal no funciona</summary>
+            <p class="meta">Usá <code>Ctrl + V</code> (en Mac <code>Cmd + V</code>). Si no responde, clic derecho dentro de la terminal y elegí <strong>Pegar</strong>.</p>
+          </details>
+          <details class="hack">
+            <summary>El espacio se apagó o se cerró la pestaña</summary>
+            <p class="meta">Es normal: se pausa solo si lo dejás inactivo. Entrá a <a href="https://github.com/codespaces" target="_blank" rel="noopener">github.com/codespaces</a>, elegí tu espacio y vuelve a abrirse con tu trabajo intacto. Cuando termines la clase, pausalo desde ahí para cuidar tus horas gratis.</p>
+          </details>
+          <details class="hack">
+            <summary>Quiero usar el chat con IA</summary>
+            <p class="meta">Es opcional. Necesitás una clave de <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>. En la terminal pegá estas dos líneas (cambiando <code>tu-clave</code>) y volvé a abrir el dashboard. Ollama no corre en la nube; sirve solo si trabajás en tu propio computador.</p>
+            <pre class="code-block">export OPENROUTER_API_KEY=tu-clave
+export AGENT_LLM_BACKEND=openrouter</pre>
+          </details>
+          <details class="hack">
+            <summary>Mi tarea es construir mi propio dashboard: ¿dónde lo creo?</summary>
+            <p class="meta">En la carpeta principal (la raíz), con un archivo nuevo llamado <code>app.py</code>. <strong>No abras todavía</strong> <code>reference-solution/</code> ni <code>agentic-dashboard/skills.py</code>: ahí está la solución completa, incluidos los umbrales. Son para destrabarte, no para copiar primero.</p>
+          </details>
+        </div>
+
+        <div class="card full soft">
+          <h3>Prefiero trabajar en mi propio computador</h3>
+          <details class="hack">
+            <summary>Ver cómo, paso a paso</summary>
+            <p class="meta">Necesitás tener instalado <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> (en Windows, marcá la casilla <strong>"Add python.exe to PATH"</strong> al instalar).</p>
+            <p class="meta"><strong>1. Copiá el proyecto.</strong> Sin Git: en <a href="https://github.com/HaroldSthid/Dashboard-Analitico-Streamlit" target="_blank" rel="noopener">la página del repo</a> hacé clic en el botón verde <strong>Code</strong> → <strong>Download ZIP</strong> y descomprimilo. Con Git:</p>
+            <pre class="code-block">git clone https://github.com/HaroldSthid/Dashboard-Analitico-Streamlit
+cd Dashboard-Analitico-Streamlit</pre>
+            <p class="meta"><strong>2. Abrí una terminal dentro de esa carpeta</strong> (en Windows: clic derecho en la carpeta → "Abrir en Terminal").</p>
+            <p class="meta"><strong>3. Instalá lo necesario y abrí el dashboard:</strong></p>
+            <pre class="code-block">pip install -r requirements.txt
+streamlit run agentic-dashboard/app.py</pre>
+            <p class="meta">Si dice <code>pip no se reconoce</code> o <code>python no se reconoce</code>, reinstalá Python marcando la casilla del PATH. En Mac usá <code>pip3</code> y <code>python3</code>.</p>
+          </details>
+        </div>
+
+        <div class="card full">
+          <h3>Mini glosario</h3>
+          <dl class="glossary">
+            <dt>Repositorio</dt><dd>La carpeta del proyecto guardada en GitHub.</dd>
+            <dt>Clonar</dt><dd>Hacer una copia de esa carpeta en tu espacio de trabajo.</dd>
+            <dt>Terminal</dt><dd>El panel donde escribís o pegás comandos en vez de hacer clics.</dd>
+            <dt>Codespace</dt><dd>Tu computador en la nube, con todo ya instalado.</dd>
+            <dt>Entorno</dt><dd>El conjunto de programas que el proyecto necesita para funcionar.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
     <section id="runbook" class="section">
       <h2 class="section-title">Cómo correrlo con tu Agent Code</h2>
       <p class="meta">
@@ -196,8 +305,9 @@
     <section id="agentico" class="section">
       <h2 class="section-title">Extensión: Dashboard Agéntico</h2>
       <p class="meta">
-        Todo lo de arriba es el ejercicio original: vos construís <code>reference-solution/app.py</code>
-        con tu code agent, siguiendo el RUNBOOK. Esto de acá es una capa nueva, agregada
+        Todo lo de arriba es el ejercicio original: vos construís tu propio <code>app.py</code>
+        en la raíz del repo con tu code agent, siguiendo el RUNBOOK (<code>reference-solution/</code>
+        es la solución de referencia, no el lugar donde trabajás). Esto de acá es una capa nueva, agregada
         después, sobre esa misma base — un agente de IA de verdad (no el code agent que te
         ayuda a programar: un agente que corre <em>dentro</em> del dashboard y responde
         preguntas de negocio) envuelto en specs, guardrails y trazabilidad. Vive en
