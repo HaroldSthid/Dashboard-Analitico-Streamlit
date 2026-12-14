@@ -32,7 +32,7 @@ This is a spec-first, code-deferred repo. See `EXERCISE.md` for how its conventi
   (OpenRouter/Ollama, interchangeable via env var), `guardrail.py` (structural, never-leak-PII
   post-generation check), `trace.py` (Markdown trace notes for Obsidian's Graph View), and
   `app.py` (a persistent KPI/table/chart panel plus a chat interface — the dashboard, not just a
-  chatbot). Built via 8 chained/follow-up Spec-Driven Development PRs, each independently
+  chatbot). Built via 9 chained/follow-up Spec-Driven Development PRs, each independently
   verified before merging.
 
 ## How to run the exercise
