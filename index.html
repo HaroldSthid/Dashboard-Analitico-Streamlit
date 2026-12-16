@@ -221,10 +221,21 @@
             <p class="meta">Es normal: se pausa solo si lo dejás inactivo. Entrá a <a href="https://github.com/codespaces" target="_blank" rel="noopener">github.com/codespaces</a>, elegí tu espacio y vuelve a abrirse con tu trabajo intacto. Cuando termines la clase, pausalo desde ahí para cuidar tus horas gratis.</p>
           </details>
           <details class="hack">
-            <summary>Quiero usar el chat con IA</summary>
-            <p class="meta">Es opcional. Necesitás una clave de <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>. En la terminal pegá estas dos líneas (cambiando <code>tu-clave</code>) y volvé a abrir el dashboard. Ollama no corre en la nube; sirve solo si trabajás en tu propio computador.</p>
+            <summary>Quiero usar el chat con IA (necesita una clave)</summary>
+            <p class="meta">El dashboard funciona sin IA; solo el chat de abajo necesita una clave de <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a> (tu profe te la puede dar para la clase). <strong>Nunca pegues la clave en un chat ni en un documento compartido</strong>: guardala donde dice acá.</p>
+            <p class="meta"><strong>En Codespaces (recomendado):</strong> en GitHub entrá a <em>Settings → Codespaces → New secret</em>, nombre <code>OPENROUTER_API_KEY</code>, pegá la clave y en <em>Repository access</em> elegí este repositorio. Creá un espacio nuevo (o reinicialo) y listo: ya viene configurado para usar OpenRouter.</p>
+            <p class="meta"><strong>Prueba rápida en la terminal</strong> (se pierde al cerrar el espacio): pegá estas dos líneas cambiando <code>tu-clave</code>, y luego <strong>reiniciá el dashboard</strong>: en la terminal donde corre apretá <code>Ctrl + C</code> y volvé a ejecutar <code>streamlit run agentic-dashboard/app.py</code>.</p>
             <pre class="code-block">export OPENROUTER_API_KEY=tu-clave
 export AGENT_LLM_BACKEND=openrouter</pre>
+            <p class="meta"><strong>En tu computador:</strong> las mismas dos variables, o instalá <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a> (gratis y local; no corre en la nube). <strong>Si publicás el dashboard en Streamlit Cloud:</strong> en <em>Manage app → Settings → Secrets</em> agregá <code>OPENROUTER_API_KEY = "tu-clave"</code> y <code>AGENT_LLM_BACKEND = "openrouter"</code>.</p>
+          </details>
+          <details class="hack">
+            <summary>El chat dice «se produjo un error»</summary>
+            <p class="meta">Casi siempre es una de estas tres: (1) falta la clave o está mal pegada, (2) se acabaron los créditos de esa clave, o (3) pusiste la clave pero no reiniciaste el dashboard. Copiá el mensaje completo del error y pegáselo al asistente de tu editor (no al chat del dashboard): él conoce el proyecto y te dice qué cambiar.</p>
+          </details>
+          <details class="hack">
+            <summary>El chat se queda sin pasos o responde a medias</summary>
+            <p class="meta">El agente tiene un tope de 6 pasos por pregunta, a propósito. Si le pedís varias cosas juntas se agota antes de responder. Hacele <strong>una pregunta a la vez</strong>.</p>
           </details>
           <details class="hack">
             <summary>Mi tarea es construir mi propio dashboard: ¿dónde lo creo?</summary>

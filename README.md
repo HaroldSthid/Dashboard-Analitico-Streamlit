@@ -48,6 +48,10 @@ This is a spec-first, code-deferred repo. See `EXERCISE.md` for how its conventi
    filters, table and charts all work without any LLM, and the harness only starts when you send
    your first chat message): either install [Ollama](https://ollama.com/download) and `ollama pull
    qwen2.5:7b` (free, local), or set `OPENROUTER_API_KEY` and `AGENT_LLM_BACKEND=openrouter`.
+   In GitHub Codespaces use a [Codespaces secret](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces)
+   named `OPENROUTER_API_KEY` (the devcontainer already sets `AGENT_LLM_BACKEND=openrouter`; Ollama
+   cannot run there). On Streamlit Cloud put both variables in the app's Secrets. Never paste a key
+   into a chat or a shared document, and restart Streamlit after changing it.
 3. `streamlit run agentic-dashboard/app.py`.
 4. `python -m pytest agentic-dashboard/tests/` runs the full test suite (strict TDD throughout).
 
